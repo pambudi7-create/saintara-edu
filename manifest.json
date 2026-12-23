@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "SAINTARA EDU",
+  "short_name": "Saintara",
+  "description": "Tryout dan les online TKA SMP dengan analisis per bab.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "categories": ["education"],
+  "icons": [
+    { "src": "./img/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./img/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./img/ikon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Tryout", "url": "./index.html#/katalog/tryout" },
+    { "name": "Kelas saya", "url": "./index.html#/kelas-saya" }
+  ]
+}
