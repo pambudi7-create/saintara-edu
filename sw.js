@@ -1,12 +1,12 @@
 /* sw.js — menyimpan berkas tampilan supaya aplikasi terbuka cepat dan tetap terbuka tanpa internet.
    Data siswa, jawaban, dan panggilan ke server TIDAK pernah disimpan di sini.
    Naikkan VERSI setiap kali berkas tampilan berubah. */
-const VERSI = '1.0.0';
+const VERSI = '1.1.0';
 const NAMA = 'saintara-' + VERSI;
 const INTI = [
   './', './index.html', './manifest.json', './css/style.css?v=' + VERSI,
   './js/ikon.js?v=' + VERSI, './js/inti.js?v=' + VERSI, './js/siswa.js?v=' + VERSI, './js/kerja.js?v=' + VERSI, './js/mulai.js?v=' + VERSI,
-  './font/inter.woff2', './font/poppins-latin-600-normal.woff2', './font/poppins-latin-700-normal.woff2',
+  './font/inter.woff2',
   './img/logo.webp', './img/ikon.webp', './img/favicon.png',
   './pustaka/katex/katex.min.js', './pustaka/katex/katex.min.css', './pustaka/katex/fonts/KaTeX_Main-Regular.woff2', './pustaka/katex/fonts/KaTeX_Math-Italic.woff2'
 ];
