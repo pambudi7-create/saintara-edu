@@ -1,7 +1,7 @@
 /* sw.js — menyimpan berkas tampilan supaya aplikasi terbuka cepat dan tetap terbuka tanpa internet.
    Data siswa, jawaban, dan panggilan ke server TIDAK pernah disimpan di sini.
    Naikkan VERSI setiap kali berkas tampilan berubah. */
-const VERSI = '1.2.0';
+const VERSI = '1.2.1';
 const NAMA = 'saintara-' + VERSI;
 const INTI = [
   './', './index.html', './manifest.json', './css/style.css?v=' + VERSI,

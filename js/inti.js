@@ -1,7 +1,7 @@
 /* inti.js — mesin aplikasi: panggilan API, cache data, sesi, navigasi, dialog, dan alat bantu tampilan.
    Halaman tidak pernah memanggil fetch langsung; selalu lewat muat() di halaman, atau T() untuk menyimpan. */
 'use strict';
-var VERSI = '1.2.0';
+var VERSI = '1.2.1';
 
 /* ================= alat bantu ================= */
 var $ = function (s, r) { return (r || document).querySelector(s); };
