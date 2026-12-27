@@ -152,7 +152,6 @@ hal('produk', { umum: 1, teman: 1, judul: 'Detail produk', muat: function (a) { 
 var DALAM_APLIKASI = /FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|BytedanceWebview|; wv\)/i.test(navigator.userAgent);
 /* Slide halaman masuk: 1 pesan, 2 caranya, 3 daftar sekolah peraih 100, lalu satu slide per bukti.
    Halaman ini bisa dilihat siapa saja: gambar bukti tidak boleh memuat nama, foto, atau nomor siswa. */
-var SEKOLAH_100 = ['SMP 1 Banguntapan', 'SMP 1 Jetis', 'SMP 1 Kalasan', 'SMP 1 Minggir', 'SMP 1 Srandakan', 'SMP 1 Wates', 'SMP 1 Yogyakarta', 'SMP 2 Bantul', 'SMP 4 Depok', 'SMP 5 Yogyakarta', 'SMP Pangudi Luhur'];
 var BUKTI = [   // tangkapan layar chat di img/bukti/: [berkas, tinggi (lebar 900), judul]
   ['01.jpg', 1342, 'SMP 1 Wates · Nilai 100'],
   ['02.jpg', 1242, 'SMP 1 Wates · Nilai 100'],
@@ -169,21 +168,21 @@ function lembarPesan() {
   var lembar = function (label, isi) { return '<div class="lembar"><span class="pesan-label">' + label + '</span>' + isi + '</div>'; };
   return lembar('Siap TKA bersama SAINTARA', '<h1>Kenali lemahmu,<br><em>raih nilai 100.</em></h1><p class="pesan-isi">Rahasia saya, dan lebih dari 10 siswa les saya yang sudah meraih nilai 100 di TKA, adalah tahu persis di bab mana lemah dan di bab mana unggul.</p>') +
     lembar('Caranya', '<div class="pesan-pilah"><div>' + ikon('refresh-cw') + '<span><b>Yang lemah</b>pelajari lagi.</span></div><div>' + ikon('circle-check') + '<span><b>Yang kuat</b>pertahankan dan kembangkan.</span></div></div><p class="pesan-ajak">Temukan bab kelemahanmu, lalu pelajari lagi bersama SAINTARA.</p><p class="pesan-nama">Puguh Pambudi</p>') +
-    lembar('Peraih nilai 100', '<h1>Mereka sudah<br><em>membuktikan.</em></h1><p class="pesan-isi">Siswa les saya yang mendapat nilai 100 datang dari:</p><ul class="sekolah-100">' + SEKOLAH_100.map(function (x) { return '<li>' + h(x) + '</li>'; }).join('') + '</ul>') +
-    BUKTI.map(function (x) { return lembar(x[2], '<button type="button" class="bukti" data-a="perbesar" data-judul="' + x[2] + '" data-src="img/bukti/' + x[0] + '" aria-label="Perbesar tangkapan layar chat, ' + x[2] + '"><img src="img/bukti/' + x[0] + '" width="900" height="' + x[1] + '" loading="lazy" alt=""><span>' + ikon('zoom-in', 'k') + 'Ketuk untuk memperbesar</span></button>'); }).join('');
+    BUKTI.map(function (x) { return lembar(x[2], '<div class="bukti"><img src="img/bukti/' + x[0] + '" width="900" height="' + x[1] + '" alt="Tangkapan layar chat, ' + x[2] + '"></div>'); }).join('');
 }
-/* Berganti sendiri tiap 8 detik, bisa digeser dengan jari. Berhenti begitu pengunjung menyentuhnya. */
+/* Berganti sendiri: slide pertama 4 detik, berikutnya 1 detik; bisa digeser dengan jari. Berhenti begitu pengunjung menyentuhnya. */
 function putarLembar(c) {
   var j = $('.lembar-jalur', c.el); if (!j) return; var t = $('.titik-lembar', c.el), n = j.children.length, jeda;
   var kini = function () { return Math.round(j.scrollLeft / j.clientWidth) || 0; };
   var ke = function (i) { j.scrollTo({ left: i * j.clientWidth, behavior: 'smooth' }); };
   var tandai = function () { [].forEach.call(t.children, function (b, i) { b.setAttribute('aria-current', i === kini()); }); };
-  var henti = function () { clearInterval(jeda); };
+  var henti = function () { clearTimeout(jeda); jeda = 0; };
   for (var i = 0; i < n; i++) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Slide ' + (i + 1)); b.onclick = (function (k) { return function () { henti(); ke(k); }; })(i); t.appendChild(b); }
   j.addEventListener('scroll', tandai, { passive: true });
   ['pointerdown', 'wheel', 'keydown', 'focus'].forEach(function (e) { j.addEventListener(e, henti, { passive: true }); });
   tandai();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) jeda = setInterval(function () { if (!j.isConnected) return henti(); ke((kini() + 1) % n); }, 8000);
+  var urut = 0, lanjut = function () { jeda = setTimeout(function () { if (!j.isConnected) return henti(); urut = (urut + 1) % n; ke(urut); lanjut(); }, urut ? 1000 : 4000); };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) lanjut();
 }
 hal('masuk', { judul: 'Masuk', rangka: 'polos', umum: 1, muat: function () { return [['auth.config', {}]]; }, diam: false,
   gambar: function (d) {
