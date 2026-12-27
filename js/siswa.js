@@ -73,7 +73,7 @@ Umum.bukaTeman = function () {
   var c = Router.c, pid = c.id === 'produk' ? c.arg : '', p = pid ? { produk_id: pid } : {}, dlg = dialog({ judul: 'Teman yang sudah ikut', isi: '<div class="sk" style="height:220px"></div>' });
   Data.ambil('teman.list', p).then(function (t) {
     if (!dlg.isConnected) return; var g = [['Satu sekolah denganmu', 0], ['Satu kabupaten', 1], [Sesi.me ? 'Lainnya' : '', 2]];
-    $('.isi', dlg).innerHTML = '<p>' + kalimatTeman(t) + '.</p>' + g.map(function (x) { var r = t.daftar.filter(function (y) { return y.dekat === x[1]; }); return r.length ? '<div>' + (x[0] ? '<h4>' + x[0] + '</h4>' : '') + r.map(function (y) { return barisTeman(y, !pid); }).join('') + '</div>' : ''; }).join('') + '<p class="kecil redup">Nama disamarkan kecuali siswa mengizinkannya tampil. ' + (Sesi.me && Sesi.me.peran === 'siswa' ? 'Kamu bisa mengubah pilihanmu di <a href="#/profil">Profil</a>.' : '') + '</p>';
+    $('.isi', dlg).innerHTML = '<p>' + kalimatTeman(t) + '.</p>' + g.map(function (x) { var r = t.daftar.filter(function (y) { return y.dekat === x[1]; }); return r.length ? '<div>' + (x[0] ? '<h4>' + x[0] + '</h4>' : '') + r.map(function (y) { return barisTeman(y, !pid); }).join('') + '</div>' : ''; }).join('') + '<p class="kecil redup">' + (Sesi.me ? 'Nama disamarkan kecuali siswa mengizinkannya tampil. ' : 'Nama siswa disamarkan untuk pengunjung yang belum masuk. ') + (Sesi.me && Sesi.me.peran === 'siswa' ? 'Kamu bisa mengubah pilihanmu di <a href="#/profil">Profil</a>.' : '') + '</p>';
   }, function (e) { $('.isi', dlg).innerHTML = '<p>' + h(e.message) + '</p>'; });
 };
 
