@@ -1,7 +1,7 @@
 /* inti.js — mesin aplikasi: panggilan API, cache data, sesi, navigasi, dialog, dan alat bantu tampilan.
    Halaman tidak pernah memanggil fetch langsung; selalu lewat muat() di halaman, atau T() untuk menyimpan. */
 'use strict';
-var VERSI = '1.4.3';
+var VERSI = '1.5.0';
 
 /* ================= alat bantu ================= */
 var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -314,7 +314,7 @@ document.addEventListener('change', function (e) {
 /* ================= klik & kirim formulir (satu pendengar untuk seluruh aplikasi) ================= */
 var Umum = {
   tema: function () { gantiTema(); }, tutup: function (el) { var d = el.closest('dialog'); if (d) d.tutup(); }, cobaLagi: function () { Router.buka(); }, keluar: function () { yakin({ judul: 'Keluar dari akun?', isi: 'Kamu bisa masuk lagi kapan saja dengan Gmail yang sama.', tombol: 'Keluar', lakukan: function () { Sesi.keluar(); return Promise.resolve(); } }); },
-  perbesar: function (el) { dialog({ judul: 'Gambar soal', kelas: 'gambar', isi: '<img src="' + h(el.dataset.src) + '" alt="Gambar soal diperbesar">', siap: function (d) { var im = $('img', d); im.onclick = function () { im.classList.toggle('besar'); }; } }); },
+  perbesar: function (el) { dialog({ judul: h(el.dataset.judul || 'Gambar soal'), kelas: 'gambar', isi: '<img src="' + h(el.dataset.src) + '" alt="' + h(el.dataset.judul || 'Gambar soal') + ', diperbesar">', siap: function (d) { var im = $('img', d); im.onclick = function () { im.classList.toggle('besar'); }; } }); },
   salin: function (el) { var t = el.dataset.teks; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Tersalin'); }, function () { dialog({ judul: 'Salin teks ini', isi: '<textarea class="in" readonly rows="4">' + h(t) + '</textarea>', siap: function (d) { $('textarea', d).select(); } }); }); }
 };
 document.addEventListener('click', function (e) {

@@ -150,19 +150,27 @@ hal('produk', { umum: 1, teman: 1, judul: 'Detail produk', muat: function (a) { 
 
 /* ================= masuk ================= */
 var DALAM_APLIKASI = /FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|BytedanceWebview|; wv\)/i.test(navigator.userAgent);
-/* Slide siswa peraih nilai 100. Isi hanya yang sudah mendapat izin siswa dan orang tua; halaman ini bisa dilihat siapa saja.
-   Contoh isian: { nama: 'Nama Siswa', sekolah: 'SMP ...', tahun: 2026, foto: 'img/peraih/nama.webp' } (foto boleh dikosongkan). */
-var PERAIH = [];
+/* Slide halaman masuk: 1 pesan, 2 caranya, 3 daftar sekolah peraih 100, lalu satu slide per bukti.
+   Halaman ini bisa dilihat siapa saja: gambar bukti tidak boleh memuat nama, foto, atau nomor siswa. */
+var SEKOLAH_100 = ['SMP 1 Banguntapan', 'SMP 1 Jetis', 'SMP 1 Kalasan', 'SMP 1 Minggir', 'SMP 1 Srandakan', 'SMP 1 Wates', 'SMP 1 Yogyakarta', 'SMP 2 Bantul', 'SMP 4 Depok', 'SMP 5 Yogyakarta', 'SMP Pangudi Luhur'];
+var BUKTI = [   // tangkapan layar chat di img/bukti/: [berkas, tinggi (lebar 900), judul]
+  ['01.jpg', 1342, 'SMP 1 Wates · Nilai 100'],
+  ['02.jpg', 1242, 'SMP 1 Wates · Nilai 100'],
+  ['03.jpg', 1472, 'SMP 5 Yogyakarta · Nilai 100'],
+  ['04.jpg', 1392, 'SMP 4 Depok · Nilai 100'],
+  ['05.jpg', 1278, 'SMP 4 Depok · Nilai 100'],
+  ['06.jpg', 1094, 'SMP 2 Bantul · Nilai 100'],
+  ['07.jpg', 500, 'SMP 1 Minggir · Nilai 100'],
+  ['08.jpg', 1244, 'Nilai 100'],
+  ['09.jpg', 712, 'SMP 2 Ngaglik · Nilai 97,50'],
+  ['10.jpg', 944, 'SMP 7 Yogyakarta · Nilai 90']
+];
 function lembarPesan() {
-  var satu = '<div class="lembar"><span class="pesan-label">Siap TKA bersama SAINTARA</span><h1>Kenali lemahmu,<br><em>raih nilai 100.</em></h1>' +
-    '<p class="pesan-isi">Rahasia saya, dan lebih dari 10 siswa les saya yang sudah meraih nilai 100 di TKA, adalah tahu persis di bab mana lemah dan di bab mana unggul.</p>' +
-    '<div class="pesan-pilah"><div>' + ikon('refresh-cw') + '<span><b>Yang lemah</b>pelajari lagi.</span></div><div>' + ikon('circle-check') + '<span><b>Yang kuat</b>pertahankan dan kembangkan.</span></div></div>' +
-    '<p class="pesan-ajak">Temukan bab kelemahanmu, lalu pelajari lagi bersama SAINTARA.</p><p class="pesan-nama">Puguh Pambudi</p></div>';
-  var judul = '<span class="pesan-label">Peraih nilai 100</span><h1>Mereka sudah<br><em>membuktikan.</em></h1>';
-  if (!PERAIH.length) return satu + '<div class="lembar">' + judul + '<div class="seratus" aria-hidden="true">100</div><p class="pesan-isi">Lebih dari 10 siswa les saya sudah meraih nilai 100.</p><p class="pesan-nama">Nama dan foto mereka segera hadir di sini.</p></div>';
-  var dua = '';
-  for (var i = 0; i < PERAIH.length; i += 3) dua += '<div class="lembar">' + judul + PERAIH.slice(i, i + 3).map(function (x) { return '<div class="peraih">' + (x.foto ? '<img src="' + h(x.foto) + '" alt="">' : '<i>' + h(x.nama.charAt(0)) + '</i>') + '<span><b>' + h(x.nama) + '</b>' + h(x.sekolah + ' · ' + x.tahun) + '</span><strong>100</strong></div>'; }).join('') + '</div>';
-  return satu + dua;
+  var lembar = function (label, isi) { return '<div class="lembar"><span class="pesan-label">' + label + '</span>' + isi + '</div>'; };
+  return lembar('Siap TKA bersama SAINTARA', '<h1>Kenali lemahmu,<br><em>raih nilai 100.</em></h1><p class="pesan-isi">Rahasia saya, dan lebih dari 10 siswa les saya yang sudah meraih nilai 100 di TKA, adalah tahu persis di bab mana lemah dan di bab mana unggul.</p>') +
+    lembar('Caranya', '<div class="pesan-pilah"><div>' + ikon('refresh-cw') + '<span><b>Yang lemah</b>pelajari lagi.</span></div><div>' + ikon('circle-check') + '<span><b>Yang kuat</b>pertahankan dan kembangkan.</span></div></div><p class="pesan-ajak">Temukan bab kelemahanmu, lalu pelajari lagi bersama SAINTARA.</p><p class="pesan-nama">Puguh Pambudi</p>') +
+    lembar('Peraih nilai 100', '<h1>Mereka sudah<br><em>membuktikan.</em></h1><p class="pesan-isi">Siswa les saya yang mendapat nilai 100 datang dari:</p><ul class="sekolah-100">' + SEKOLAH_100.map(function (x) { return '<li>' + h(x) + '</li>'; }).join('') + '</ul>') +
+    BUKTI.map(function (x) { return lembar(x[2], '<button type="button" class="bukti" data-a="perbesar" data-judul="' + x[2] + '" data-src="img/bukti/' + x[0] + '" aria-label="Perbesar tangkapan layar chat, ' + x[2] + '"><img src="img/bukti/' + x[0] + '" width="900" height="' + x[1] + '" loading="lazy" alt=""><span>' + ikon('zoom-in', 'k') + 'Ketuk untuk memperbesar</span></button>'); }).join('');
 }
 /* Berganti sendiri tiap 8 detik, bisa digeser dengan jari. Berhenti begitu pengunjung menyentuhnya. */
 function putarLembar(c) {
