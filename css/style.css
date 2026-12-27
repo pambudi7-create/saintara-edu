@@ -188,7 +188,7 @@ body { transition: background-color .25s, color .25s; }
 .bola.b2 { width: 250px; height: 250px; left: 36%; bottom: -80px; background: radial-gradient(circle at 35% 30%, var(--matahari), var(--jingga)); }
 .bola.b3 { width: 190px; height: 190px; right: -50px; top: 8%; background: radial-gradient(circle at 35% 35%, var(--bukit-3), var(--bukit-1)); opacity: .55; }
 .pesan, .kartu-masuk { position: relative; z-index: 1; width: 100%; max-width: 560px; border-radius: 28px; }
-.pesan { display: grid; gap: 16px; padding: 28px 22px; background: linear-gradient(145deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .42)); border: 1px solid rgba(255, 255, 255, .8); box-shadow: 0 24px 50px -20px rgba(34, 56, 74, .35); -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%); }
+.pesan { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 6px; padding: 8px 0 14px; background: linear-gradient(145deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .42)); border: 1px solid rgba(255, 255, 255, .8); box-shadow: 0 24px 50px -20px rgba(34, 56, 74, .35); -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%); }
 .pesan-label { justify-self: start; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--biru-tua); padding: 6px 14px; border-radius: 30px; background: var(--muka); box-shadow: var(--bayang-kecil); }
 .pesan h1 { font-size: clamp(30px, 4.4vw, 50px); line-height: 1.12; } .pesan h1 em { font-style: normal; color: var(--biru-tua); }
 .pesan-isi { font-size: 16.5px; color: var(--navy); }
@@ -200,4 +200,10 @@ body { transition: background-color .25s, color .25s; }
 :root[data-tema="gelap"] .pesan { background: linear-gradient(145deg, rgba(66, 90, 112, .7), rgba(48, 66, 84, .48)); border-color: rgba(255, 255, 255, .12); box-shadow: 0 24px 50px -20px rgba(8, 16, 24, .6); }
 :root[data-tema="gelap"] .kartu-masuk { box-shadow: 14px 14px 32px rgba(10, 20, 30, .45), -8px -8px 22px rgba(255, 255, 255, .06); }
 :root[data-tema="gelap"] .bola { opacity: .45; }
-@media (min-width: 900px) { .rangka-masuk { grid-template-columns: minmax(0, 560px) minmax(0, 400px); justify-content: center; align-items: center; gap: 56px; padding: 32px; } .pesan { padding: 40px; } }
+@media (min-width: 900px) { .rangka-masuk { grid-template-columns: minmax(0, 560px) minmax(0, 400px); justify-content: center; align-items: center; gap: 56px; padding: 32px; } .lembar { padding: 34px 40px 14px; } }
+.lembar-jalur { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 22px; } .lembar-jalur::-webkit-scrollbar { display: none; }
+.lembar { flex: 0 0 100%; scroll-snap-align: start; display: grid; align-content: center; gap: 16px; padding: 20px 22px 12px; }
+.titik-lembar { display: flex; justify-content: center; gap: 4px; } .titik-lembar button { border: 0; background: none; width: 28px; height: 24px; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.titik-lembar button::before { content: ""; width: 9px; height: 9px; border-radius: 9px; background: var(--garis-isian); transition: width .2s; } .titik-lembar button[aria-current="true"]::before { width: 24px; background: var(--biru); }
+.seratus { justify-self: center; width: 148px; height: 148px; border-radius: 50%; display: grid; place-items: center; font-size: 56px; font-weight: 800; letter-spacing: -.03em; color: var(--biru-tua); background: var(--muka); box-shadow: var(--bayang); }
+.peraih { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 18px; background: var(--muka); box-shadow: var(--bayang-kecil); line-height: 1.4; } .peraih img, .peraih i { width: 46px; height: 46px; flex: none; border-radius: 50%; object-fit: cover; } .peraih i { display: grid; place-items: center; font-style: normal; font-weight: 700; background: var(--biru-muda); } .peraih span { flex: 1; min-width: 0; } .peraih b { display: block; } .peraih strong { font-size: 22px; color: var(--biru-tua); }

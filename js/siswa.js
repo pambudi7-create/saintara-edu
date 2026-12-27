@@ -151,19 +151,43 @@ hal('produk', { umum: 1, teman: 1, judul: 'Detail produk', muat: function (a) { 
 
 /* ================= masuk ================= */
 var DALAM_APLIKASI = /FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|BytedanceWebview|; wv\)/i.test(navigator.userAgent);
+/* Slide siswa peraih nilai 100. Isi hanya yang sudah mendapat izin siswa dan orang tua; halaman ini bisa dilihat siapa saja.
+   Contoh isian: { nama: 'Nama Siswa', sekolah: 'SMP ...', tahun: 2026, foto: 'img/peraih/nama.webp' } (foto boleh dikosongkan). */
+var PERAIH = [];
+function lembarPesan() {
+  var satu = '<div class="lembar"><span class="pesan-label">Siap TKA bersama SAINTARA</span><h1>Kenali lemahmu,<br><em>raih nilai 100.</em></h1>' +
+    '<p class="pesan-isi">Rahasia saya, dan lebih dari 10 siswa les saya yang sudah meraih nilai 100 di TKA, adalah tahu persis di bab mana lemah dan di bab mana unggul.</p>' +
+    '<div class="pesan-pilah"><div>' + ikon('refresh-cw') + '<span><b>Yang lemah</b>pelajari lagi.</span></div><div>' + ikon('circle-check') + '<span><b>Yang kuat</b>pertahankan dan kembangkan.</span></div></div>' +
+    '<p class="pesan-ajak">Temukan bab kelemahanmu, lalu pelajari lagi bersama SAINTARA.</p><p class="pesan-nama">Puguh Pambudi</p></div>';
+  var judul = '<span class="pesan-label">Peraih nilai 100</span><h1>Mereka sudah<br><em>membuktikan.</em></h1>';
+  if (!PERAIH.length) return satu + '<div class="lembar">' + judul + '<div class="seratus" aria-hidden="true">100</div><p class="pesan-isi">Lebih dari 10 siswa les saya sudah meraih nilai 100.</p><p class="pesan-nama">Nama dan foto mereka segera hadir di sini.</p></div>';
+  var dua = '';
+  for (var i = 0; i < PERAIH.length; i += 3) dua += '<div class="lembar">' + judul + PERAIH.slice(i, i + 3).map(function (x) { return '<div class="peraih">' + (x.foto ? '<img src="' + h(x.foto) + '" alt="">' : '<i>' + h(x.nama.charAt(0)) + '</i>') + '<span><b>' + h(x.nama) + '</b>' + h(x.sekolah + ' · ' + x.tahun) + '</span><strong>100</strong></div>'; }).join('') + '</div>';
+  return satu + dua;
+}
+/* Berganti sendiri tiap 8 detik, bisa digeser dengan jari. Berhenti begitu pengunjung menyentuhnya. */
+function putarLembar(c) {
+  var j = $('.lembar-jalur', c.el); if (!j) return; var t = $('.titik-lembar', c.el), n = j.children.length, jeda;
+  var kini = function () { return Math.round(j.scrollLeft / j.clientWidth) || 0; };
+  var ke = function (i) { j.scrollTo({ left: i * j.clientWidth, behavior: 'smooth' }); };
+  var tandai = function () { [].forEach.call(t.children, function (b, i) { b.setAttribute('aria-current', i === kini()); }); };
+  var henti = function () { clearInterval(jeda); };
+  for (var i = 0; i < n; i++) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Slide ' + (i + 1)); b.onclick = (function (k) { return function () { henti(); ke(k); }; })(i); t.appendChild(b); }
+  j.addEventListener('scroll', tandai, { passive: true });
+  ['pointerdown', 'wheel', 'keydown', 'focus'].forEach(function (e) { j.addEventListener(e, henti, { passive: true }); });
+  tandai();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) jeda = setInterval(function () { if (!j.isConnected) return henti(); ke((kini() + 1) % n); }, 8000);
+}
 hal('masuk', { judul: 'Masuk', rangka: 'polos', umum: 1, muat: function () { return [['auth.config', {}]]; }, diam: false,
   gambar: function (d) {
     return '<div class="rangka-masuk"><i class="bola b1" aria-hidden="true"></i><i class="bola b2" aria-hidden="true"></i><i class="bola b3" aria-hidden="true"></i>' +
-      '<section class="pesan"><span class="pesan-label">Siap TKA bersama SAINTARA</span><h1>Kenali lemahmu,<br><em>raih nilai 100.</em></h1>' +
-      '<p class="pesan-isi">Peraih nilai 100 di TKA tahu persis di bab mana ia lemah, dan di bab mana ia unggul.</p>' +
-      '<div class="pesan-pilah"><div>' + ikon('refresh-cw') + '<span><b>Yang lemah</b>pelajari lagi.</span></div><div>' + ikon('circle-check') + '<span><b>Yang kuat</b>pertahankan dan kembangkan.</span></div></div>' +
-      '<p class="pesan-ajak">Temukan bab kelemahanmu, lalu pelajari lagi bersama SAINTARA.</p><p class="pesan-nama">Puguh Pambudi</p></section>' +
+      '<section class="pesan" aria-roledescription="slideshow" aria-label="Pesan dari Puguh Pambudi"><div class="lembar-jalur" tabindex="0">' + lembarPesan() + '</div><div class="titik-lembar"></div></section>' +
       '<section class="kartu-masuk"><button type="button" class="tombol-tema" data-a="tema" aria-label="Ganti mode terang atau gelap" title="Mode terang/gelap"><svg class="i bulan" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="i surya" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><img src="img/logo.webp" alt="Saintara" height="56" style="height:56px;width:auto"><p>Masuk untuk membuka tryout, analisis bab, dan kelas online.</p>' +
       (DALAM_APLIKASI ? '<div class="info jingga" style="text-align:left">' + ikon('circle-alert') + '<span>Google tidak mengizinkan masuk dari dalam aplikasi Instagram, TikTok, atau Facebook. Buka tautan ini di <b>Chrome</b> atau <b>Safari</b>.</span></div>' + (/Android/i.test(navigator.userAgent) ? '<a class="t" href="intent://' + h(location.host + location.pathname) + '#Intent;scheme=https;package=com.android.chrome;end">Buka di Chrome</a>' : '') + '<button class="t garis" data-a="salin" data-teks="' + h(location.href.split('#')[0]) + '">' + ikon('copy') + 'Salin tautan</button>' : window.DEMO ? window.DEMO.tombolMasuk() : d[0].client_id ? '<div id="tombolGoogle" style="min-height:46px;display:grid;place-items:center"><div class="sk" style="width:280px;height:44px"></div></div>' : '<div class="info jingga" style="text-align:left">' + ikon('info') + '<span>Login Google belum disiapkan. Admin mengisinya di menu Pengaturan setelah masuk lewat akses darurat.</span></div>') +
       '<p class="kecil redup">Dengan masuk, kamu menyetujui <a href="#/privasi">kebijakan privasi</a>.</p><a class="tautan" href="#/">' + ikon('arrow-left', 'k') + 'Lihat-lihat dulu</a></section></div>';
   },
   siap: function (c, d) {
-    if (Sesi.me) return Router.ke(Sesi.me.lengkap ? '' : 'lengkapi', true); var w = $('#tombolGoogle', c.el); if (!w) return;
+    if (Sesi.me) return Router.ke(Sesi.me.lengkap ? '' : 'lengkapi', true); putarLembar(c); var w = $('#tombolGoogle', c.el); if (!w) return;
     muatSkrip('https://accounts.google.com/gsi/client').then(function () { if (c.basi()) return; google.accounts.id.initialize({ client_id: d[0].client_id, callback: function (r) { w.innerHTML = '<span class="t sibuk" style="width:280px"></span>'; Sesi.masuk('auth.google', { idToken: r.credential }).catch(function (e) { toast(e.message, 'gagal'); if (!c.basi()) Router.lukis(c, true); }); }, use_fedcm_for_prompt: true }); w.innerHTML = ''; google.accounts.id.renderButton(w, { theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', width: 280, locale: 'id' }); }, function () { w.innerHTML = '<button class="t garis" data-a="cobaLagi">' + ikon('refresh-cw') + 'Tombol Google gagal dimuat. Coba lagi</button>'; });
   }
 });
